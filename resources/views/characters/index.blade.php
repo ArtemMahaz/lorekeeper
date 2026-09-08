@@ -19,6 +19,7 @@
 
 <div class="container">
     <h1>Архів Персонажів</h1>
+    <a href="/characters/create" style="display: inline-block; margin-bottom: 20px; background: #2563eb; color: white; padding: 10px 15px; text-decoration: none; border-radius: 6px;">+ Додати персонажа</a>
 
     {{-- Цикл Blade, який проходить по всіх персонажах --}}
     @foreach ($characters as $character)
@@ -30,6 +31,16 @@
             </span>
 
             <p class="biography">{{ $character->biography }}</p>
+
+            <div style="margin-top: 15px; border-top: 1px solid #f1f5f9; padding-top: 10px;">
+                <a href="/characters/{{ $character->id }}/edit" style="color: #2563eb; text-decoration: none; margin-right: 15px;">Редагувати</a>
+
+                <form action="/characters/{{ $character->id }}" method="POST" style="display: inline;" onsubmit="return confirm('Точно видалити цього персонажа?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" style="background: none; border: none; color: #dc2626; text-decoration: underline; cursor: pointer; font-size: 16px; padding: 0;">Видалити</button>
+                </form>
+            </div>
         </div>
     @endforeach
 
