@@ -4,20 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Character;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class CharacterController extends Controller
 {
     public function index()
     {
-        // Беремо всіх персонажів з бази даних
         $characters = Character::all();
 
-        // Передаємо змінну $characters у шаблон 'characters.index'
-        return view('characters.index', compact('characters'));
+        // Передаємо дані у React-компонент Characters/Index
+        return Inertia::render('Characters/Index', [
+            'characters' => $characters
+        ]);
     }
     public function create()
     {
-        return view('characters.create');
+        return Inertia::render('Characters/Create');
     }
 
     public function store(Request $request)
@@ -39,7 +41,9 @@ class CharacterController extends Controller
     }
     public function edit(Character $character)
     {
-        return view('characters.edit', compact('character'));
+        return Inertia::render('Characters/Edit', [
+            'character' => $character
+        ]);
     }
 
     public function update(Request $request, Character $character)
