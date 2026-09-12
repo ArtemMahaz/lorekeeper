@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Character;
+use App\Models\Location;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -10,11 +11,8 @@ class CharacterController extends Controller
 {
     public function index()
     {
-        $characters = Character::all();
-
-        // Передаємо дані у React-компонент Characters/Index
         return Inertia::render('Characters/Index', [
-            'characters' => $characters
+            'characters' => Character::with('locations')->latest()->get(),
         ]);
     }
     public function create()
@@ -42,21 +40,27 @@ class CharacterController extends Controller
     public function edit(Character $character)
     {
         return Inertia::render('Characters/Edit', [
-            'character' => $character
+            'character'         => $character,
+            'allLocations'      => Location::orderBy('name')->get(['id', 'name', 'type']),
+            'selectedLocations' => $character->locations()->pluck('locations.id'),
         ]);
     }
 
     public function update(Request $request, Character $character)
     {
         $validated = $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name'  => 'nullable|string|max:255',
-            'alias'      => 'nullable|string|max:255',
-            'status'     => 'required|in:alive,deceased,missing,unknown',
-            'biography'  => 'nullable|string',
+            'first_name'     => 'required|string|max:255',
+            'last_name'      => 'nullable|string|max:255',
+            'alias'          => 'nullable|string|max:255',
+            'status'         => 'required|in:alive,deceased,missing,unknown',
+            'biography'      => 'nullable|string',
+            'location_ids'   => 'nullable|array',
+            'location_ids.*' => 'exists:locations,id',
         ]);
 
         $character->update($validated);
+        $character->locations()->sync($request->input('location_ids', []));
+
         return redirect('/characters');
     }
 

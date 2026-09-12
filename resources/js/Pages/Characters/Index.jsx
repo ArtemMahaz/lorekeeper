@@ -66,6 +66,19 @@ export default function Index({ characters }) {
                                     {character.biography}
                                 </p>
 
+                                {character.locations?.length > 0 && (
+                                    <div className="mt-3 flex flex-wrap gap-1.5">
+                                        {character.locations.map((loc) => (
+                                            <span
+                                                key={loc.id}
+                                                className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600"
+                                            >
+                                                📍 {loc.name}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+
                                 <div className="mt-6 flex items-center gap-5 border-t border-slate-100 pt-5 text-sm">
                                     <Link
                                         href={`/characters/${character.id}/edit`}

@@ -1,17 +1,27 @@
 import { Link, useForm } from '@inertiajs/react';
 
-export default function Edit({ character }) {
+export default function Edit({ character, allLocations, selectedLocations }) {
     const { data, setData, put, processing } = useForm({
         first_name: character.first_name || '',
         last_name: character.last_name || '',
         alias: character.alias || '',
         status: character.status || 'alive',
         biography: character.biography || '',
+        location_ids: selectedLocations || [],
     });
 
     const submit = (e) => {
         e.preventDefault();
         put(`/characters/${character.id}`); // Відправляємо PUT запит для оновлення
+    };
+
+    const toggleLocation = (id) => {
+        setData(
+            'location_ids',
+            data.location_ids.includes(id)
+                ? data.location_ids.filter((x) => x !== id)
+                : [...data.location_ids, id]
+        );
     };
 
     return (
@@ -49,6 +59,35 @@ export default function Edit({ character }) {
                 <div>
                     <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '5px' }}>Біографія</label>
                     <textarea value={data.biography} onChange={e => setData('biography', e.target.value)} rows="5" style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}></textarea>
+                </div>
+
+                <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                        Пов’язані локації
+                    </label>
+
+                    {allLocations.length === 0 ? (
+                        <p className="text-sm text-slate-400">
+                            Локацій ще немає. Спершу додай їх у розділі «Локації».
+                        </p>
+                    ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg border border-slate-200 p-3">
+                            {allLocations.map((location) => (
+                                <label
+                                    key={location.id}
+                                    className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-50 cursor-pointer"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={data.location_ids.includes(location.id)}
+                                        onChange={() => toggleLocation(location.id)}
+                                        className="h-4 w-4 rounded border-slate-300 text-slate-800 focus:ring-slate-500"
+                                    />
+                                    <span className="text-sm text-slate-700">{location.name}</span>
+                                </label>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
                 <button type="submit" disabled={processing} style={{ backgroundColor: '#059669', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '6px', cursor: 'pointer', fontSize: '16px' }}>
