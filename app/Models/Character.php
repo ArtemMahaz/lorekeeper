@@ -16,4 +16,10 @@ class Character extends Model
         'biography',
         'status',
     ];
+    public function locations()
+    {
+        return $this->belongsToMany(Location::class)
+            ->withPivot('role')
+            ->withTimestamps();
+    }
 }
