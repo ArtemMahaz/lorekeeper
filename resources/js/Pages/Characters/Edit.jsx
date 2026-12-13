@@ -1,6 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 
-export default function Edit({ character, allLocations, selectedLocations }) {
+export default function Edit({ character, allLocations, selectedLocations, selectedRoles }) {
     const { data, setData, put, processing } = useForm({
         first_name: character.first_name || '',
         last_name: character.last_name || '',
@@ -8,6 +8,7 @@ export default function Edit({ character, allLocations, selectedLocations }) {
         status: character.status || 'alive',
         biography: character.biography || '',
         location_ids: selectedLocations || [],
+        roles: { ...selectedRoles },
     });
 
     const submit = (e) => {
@@ -71,21 +72,36 @@ export default function Edit({ character, allLocations, selectedLocations }) {
                             Локацій ще немає. Спершу додай їх у розділі «Локації».
                         </p>
                     ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg border border-slate-200 p-3">
-                            {allLocations.map((location) => (
-                                <label
-                                    key={location.id}
-                                    className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-50 cursor-pointer"
-                                >
-                                    <input
-                                        type="checkbox"
-                                        checked={data.location_ids.includes(location.id)}
-                                        onChange={() => toggleLocation(location.id)}
-                                        className="h-4 w-4 rounded border-slate-300 text-slate-800 focus:ring-slate-500"
-                                    />
-                                    <span className="text-sm text-slate-700">{location.name}</span>
-                                </label>
-                            ))}
+                        <div className="flex flex-col gap-2 rounded-lg border border-slate-200 p-3">
+                            {allLocations.map((location) => {
+                                const isSelected = data.location_ids.includes(location.id);
+
+                                return (
+                                    <div key={location.id} className="flex min-h-9 items-center gap-3">
+                                        <label className="flex flex-1 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-50">
+                                            <input
+                                                type="checkbox"
+                                                checked={isSelected}
+                                                onChange={() => toggleLocation(location.id)}
+                                                className="h-4 w-4 rounded border-slate-300 text-slate-800 focus:ring-slate-500"
+                                            />
+                                            <span className="text-sm text-slate-700">{location.name}</span>
+                                        </label>
+
+                                        {isSelected && (
+                                            <input
+                                                type="text"
+                                                value={data.roles[location.id] ?? ''}
+                                                onChange={(e) => setData('roles', { ...data.roles, [location.id]: e.target.value })}
+                                                maxLength={255}
+                                                placeholder="Роль (напр. мешканець)"
+                                                aria-label={`Роль у локації ${location.name}`}
+                                                className="w-1/2 rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+                                            />
+                                        )}
+                                    </div>
+                                );
+                            })}
                         </div>
                     )}
                 </div>

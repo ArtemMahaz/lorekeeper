@@ -18,7 +18,11 @@ class CharacterFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'first_name' => fake()->firstName(),
+            'last_name' => fake()->lastName(),
+            'alias' => fake()->optional()->word(),
+            'status' => fake()->randomElement(['alive', 'deceased', 'missing', 'unknown']),
+            'biography' => fake()->paragraph(),
         ];
     }
 }
