@@ -1,18 +1,5 @@
 import { Link } from '@inertiajs/react';
-
-const STATUS_STYLES = {
-    alive: 'border-emerald-800/30 bg-emerald-50 text-emerald-900',
-    deceased: 'border-stone-400/40 bg-stone-100 text-stone-600',
-    missing: 'border-amber-800/30 bg-amber-50 text-amber-900',
-    unknown: 'border-slate-400/40 bg-slate-100 text-slate-600',
-};
-
-const STATUS_LABELS = {
-    alive: 'Живий(а)',
-    deceased: 'Мертвий(а)',
-    missing: 'Зниклий(а)',
-    unknown: 'Невідомо',
-};
+import { STATUS_LABELS, STATUS_STYLES } from '../../labels';
 
 export default function Index({ characters }) {
     return (
@@ -51,7 +38,9 @@ export default function Index({ characters }) {
 
                                 <div className="mb-4 flex items-start justify-between gap-4">
                                     <h2 className="font-serif text-2xl font-semibold leading-snug text-slate-900">
-                                        {character.first_name} {character.last_name}
+                                        <Link href={`/characters/${character.id}`} className="hover:underline">
+                                            {character.first_name} {character.last_name}
+                                        </Link>
                                     </h2>
                                     <span
                                         className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
@@ -69,12 +58,13 @@ export default function Index({ characters }) {
                                 {character.locations?.length > 0 && (
                                     <div className="mt-3 flex flex-wrap gap-1.5">
                                         {character.locations.map((loc) => (
-                                            <span
+                                            <Link
                                                 key={loc.id}
-                                                className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600"
+                                                href={`/locations/${loc.id}`}
+                                                className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600 hover:bg-slate-200"
                                             >
                                                 📍 {loc.name}
-                                            </span>
+                                            </Link>
                                         ))}
                                     </div>
                                 )}

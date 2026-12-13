@@ -1,9 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-
-const typeLabels = {
-    city: 'Місто', building: 'Будівля', landmark: 'Пам’ятка',
-    hideout: 'Сховок', region: 'Регіон',
-};
+import { TYPE_LABELS } from '../../labels';
 
 export default function Index({ locations }) {
     const destroy = (id) => {
@@ -25,9 +21,11 @@ export default function Index({ locations }) {
                     <div key={location.id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                         <div className="flex items-start justify-between">
                             <div>
-                                <h2 className="text-xl font-serif font-semibold text-slate-800">{location.name}</h2>
+                                <h2 className="text-xl font-serif font-semibold text-slate-800">
+                                    <Link href={`/locations/${location.id}`} className="hover:underline">{location.name}</Link>
+                                </h2>
                                 <span className="mt-1 inline-block rounded-full bg-slate-100 px-3 py-0.5 text-xs text-slate-600">
-                                    {typeLabels[location.type] ?? location.type}
+                                    {TYPE_LABELS[location.type] ?? location.type}
                                 </span>
                             </div>
                             <div className="flex gap-3 text-sm">

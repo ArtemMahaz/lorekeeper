@@ -18,7 +18,10 @@ class LocationFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->city(),
+            'type' => fake()->randomElement(['city', 'building', 'landmark', 'hideout', 'region']),
+            'historical_context' => fake()->paragraph(),
+            'description' => fake()->paragraph(),
         ];
     }
 }
